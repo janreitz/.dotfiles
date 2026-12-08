@@ -20,7 +20,6 @@ dotfiles=(
 	".bashrc"
 	".env"
 	".gitconfig"
-	".spaceshiprc.zsh"
 	".tmux.conf"
 	".vimrc"
 	".zshrc"
