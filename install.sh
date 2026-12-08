@@ -7,7 +7,7 @@ backup_if_exists() {
 	# Doesn't error if exists
 	mkdir -p "$OLD_DOTFILES"
 
-	if [ -f "$1" ]; then
+	if [ -L "$1" ] || [ -f "$1" ]; then
 		mv "$1" "$OLD_DOTFILES"
 	fi
 	if [ -d "$1" ]; then
@@ -51,5 +51,23 @@ if [ "$(uname)" = "Darwin" ]; then
 	backup_if_exists "${HOME}/Library/Application Support/com.mitchellh.ghostty/config.ghostty"
 	backup_if_exists "${HOME}/Library/Application Support/com.mitchellh.ghostty/config"
 fi
+
+# zsh plugins (git submodules) and prompt, symlinked into ~/.zsh.
+# Bookmark data lives in ~/.local/share/zsh-bookmarks and is not part of this repo.
+git -C "$(pwd)" submodule update --init
+mkdir -p "${HOME}/.zsh"
+zsh_entries=(
+	".zsh/fzf-tab:fzf-tab"
+	".zsh/zsh-autosuggestions:zsh-autosuggestions"
+	".zsh/zsh-bookmarks:zsh-bookmarks"
+	".zsh/zsh-snippets:zsh-snippets"
+	"prompt.zsh:prompt.zsh"
+)
+for entry in "${zsh_entries[@]}"; do
+	src="${entry%%:*}"
+	dest="${HOME}/.zsh/${entry#*:}"
+	backup_if_exists "$dest"
+	ln -s "$(pwd)/$src" "$dest"
+done
 
 echo "Done!"
