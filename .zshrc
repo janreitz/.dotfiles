@@ -135,4 +135,8 @@ mcd() {
 
 
 # Created by `pipx` on 2025-12-22 18:46:10
-export PATH="$PATH:/home/jan/.local/bin"
+export PATH="$PATH:$HOME/.local/bin"
+
+# Rust (rustup from Homebrew on macOS; cargo-installed binaries everywhere)
+[[ -d /opt/homebrew/opt/rustup/bin ]] && export PATH="/opt/homebrew/opt/rustup/bin:$PATH"
+export PATH="$HOME/.cargo/bin:$PATH"
