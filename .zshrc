@@ -28,9 +28,10 @@ setopt SHARE_HISTORY          # share history across all open sessions in real t
 setopt APPEND_HISTORY         # append to the file instead of overwriting on exit
 
 # ---- fzf: shell integration ---------------------------------------------
-# apt-installed fzf on Debian/Ubuntu
-source /usr/share/doc/fzf/examples/key-bindings.zsh
-source /usr/share/doc/fzf/examples/completion.zsh
+# fzf >= 0.48 ships its own integration (Homebrew and current Debian/Ubuntu)
+if command -v fzf &> /dev/null; then
+	source <(fzf --zsh)
+fi
 
 export FZF_DEFAULT_OPTS='--layout=reverse'
 
