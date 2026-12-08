@@ -5,13 +5,13 @@ OLD_DOTFILES="${HOME}/.dotfile_backup_$(date -u +"%Y%m%d%H%M%S")"
 
 backup_if_exists() {
 	# Doesn't error if exists
-	mkdir -p $OLD_DOTFILES
+	mkdir -p "$OLD_DOTFILES"
 
-	if [ -f $1 ]; then
-		mv $1 $OLD_DOTFILES
+	if [ -f "$1" ]; then
+		mv "$1" "$OLD_DOTFILES"
 	fi
-	if [ -d $1 ]; then
-		mv $1 $OLD_DOTFILES
+	if [ -d "$1" ]; then
+		mv "$1" "$OLD_DOTFILES"
 	fi
 }
 
@@ -34,6 +34,7 @@ done
 # Directories symlinked into ~/.config: "<repo dir>:<config name>"
 config_dirs=(
 	"neovim:nvim"
+	"ghostty:ghostty"
 )
 
 mkdir -p "${HOME}/.config"
@@ -43,5 +44,12 @@ for entry in "${config_dirs[@]}"; do
 	backup_if_exists "$dest"
 	ln -s "$(pwd)/$src" "$dest"
 done
+
+# On macOS, Ghostty also reads a config from Application Support that takes
+# precedence over ~/.config/ghostty. Move it aside so the dotfiles one wins.
+if [ "$(uname)" = "Darwin" ]; then
+	backup_if_exists "${HOME}/Library/Application Support/com.mitchellh.ghostty/config.ghostty"
+	backup_if_exists "${HOME}/Library/Application Support/com.mitchellh.ghostty/config"
+fi
 
 echo "Done!"
