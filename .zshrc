@@ -1,3 +1,5 @@
+# Add deno completions to search path
+if [[ ":$FPATH:" != *":$HOME/.zsh/completions:"* ]]; then export FPATH="$HOME/.zsh/completions:$FPATH"; fi
 
 # ---- Completion system -----------------------------------------------
 autoload -Uz compinit
@@ -54,7 +56,7 @@ bmk-jump() {
   zle reset-prompt
 }
 zle -N bmk-jump
-bindkey '\ej' bmk-jump
+# Alt+J is khala-jump now (below); bmk-jump stays callable as a widget
 
 # Alt+M: bookmark the current directory; leaves the edit buffer untouched
 bmk-add() {
@@ -68,6 +70,18 @@ source ~/.zsh/zsh-snippets/zsh-snippets.zsh
 
 # Alt+P: snippet palette; enter inserts at cursor, ctrl-e edits the snippet
 bindkey '\ep' snip-pick
+
+# ---- khala-tui file picker ------------------------------------------------
+# Alt+F: files below $PWD; Alt+Shift+F: khala's configured index roots.
+# Enter inserts the path, Alt+Enter cds there, Ctrl+E opens it in $EDITOR
+# Alt+J: jump to a directory, the most visited first (khala.zsh counts
+# every cd for khala's ranking)
+if [[ -r ~/.zsh/khala/khala.zsh ]]; then
+	source ~/.zsh/khala/khala.zsh
+	bindkey '\ef' khala-pick
+	bindkey '\eF' khala-pick-roots
+	bindkey '\ej' khala-jump
+fi
 
 # Ctrl-X Ctrl-E: edit the current command line in $EDITOR
 autoload -Uz edit-command-line
@@ -140,3 +154,6 @@ export PATH="$PATH:$HOME/.local/bin"
 # Rust (rustup from Homebrew on macOS; cargo-installed binaries everywhere)
 [[ -d /opt/homebrew/opt/rustup/bin ]] && export PATH="/opt/homebrew/opt/rustup/bin:$PATH"
 export PATH="$HOME/.cargo/bin:$PATH"
+
+# Deno (only where installed)
+[[ -r "$HOME/.deno/env" ]] && . "$HOME/.deno/env"

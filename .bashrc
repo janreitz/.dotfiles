@@ -27,3 +27,4 @@ fi
 
 [ -f ~/.fzf.bash ] && source ~/.fzf.bash
 . "$HOME/.cargo/env"
+[ -r "$HOME/.deno/env" ] && . "$HOME/.deno/env"

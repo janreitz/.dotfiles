@@ -1,7 +1,7 @@
 alias mv="mv -i" # Make move ask before overwriting
 alias kw="date +%V"
-alias ls="ls -Ah --color --group-directories-first"
-alias z=zoxide
+alias ls="ls -Ah --color=auto --group-directories-first"
+alias lg=lazygit
 # on wayland, xclip is unreliabe
 if [ "$XDG_SESSION_TYPE" = "wayland" ]; then
     if command -v wl-copy &> /dev/null; then
@@ -18,3 +18,4 @@ fi
 alias alert='notify-send --urgency=low -i "$([ $? = 0 ] && echo terminal || echo error)" "$(history|tail -n1|sed -e '\''s/^\s*[0-9]\+\s*//;s/[;&|]\s*alert$//'\'')"'
 
 alias prime-run='__NV_PRIME_RENDER_OFFLOAD=1 __GLX_VENDOR_LIBRARY_NAME=nvidia'
+

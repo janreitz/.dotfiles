@@ -11,6 +11,8 @@ vim.pack.add({
   "https://github.com/folke/which-key.nvim",
   "https://github.com/tpope/vim-fugitive",
   "https://github.com/neovim/nvim-lspconfig", -- ready-made configs for vim.lsp.enable()
+  "https://github.com/nvim-tree/nvim-web-devicons", -- nvim-tree icons (needs a Nerd Font in your terminal)
+  "https://github.com/nvim-tree/nvim-tree.lua",
   { src = "https://github.com/nvim-treesitter/nvim-treesitter", version = "main" },
 })
 
@@ -31,6 +33,15 @@ map("n", "<leader>fg", builtin.live_grep, { desc = "Live grep" })
 map("n", "<leader>fb", builtin.buffers, { desc = "Buffers" })
 map("n", "<leader>fh", builtin.help_tags, { desc = "Help tags" })
 map("n", "<leader>fr", builtin.oldfiles, { desc = "Recent files" })
+
+-- nvim-tree -----------------------------------------------------------------
+require("nvim-tree").setup({
+  view = { width = 30 },
+  renderer = { group_empty = true },
+  filters = { dotfiles = false },
+})
+map("n", "<leader>e", "<cmd>NvimTreeToggle<CR>", { desc = "Toggle file tree" })
+wk.add({ { "<leader>e", desc = "Toggle file tree" } })
 
 -- fugitive ----------------------------------------------------------------
 map("n", "<leader>gs", "<cmd>Git<CR>", { desc = "Git status" })
