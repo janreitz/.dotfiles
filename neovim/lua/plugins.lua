@@ -46,6 +46,8 @@ require("nvim-tree").setup({
 })
 map("n", "<leader>e", "<cmd>NvimTreeToggle<CR>", { desc = "Toggle file tree" })
 wk.add({ { "<leader>e", desc = "Toggle file tree" } })
+map("n", "<leader>E", "<cmd>NvimTreeFindFile<CR>", { desc = "Reveal file in tree" })
+wk.add({ { "<leader>E", desc = "Reveal file in tree" } })
 
 -- fugitive ----------------------------------------------------------------
 map("n", "<leader>gs", "<cmd>Git<CR>", { desc = "Git status" })
