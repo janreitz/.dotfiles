@@ -36,10 +36,6 @@ map("n", "<leader>fr", builtin.oldfiles, { desc = "Recent files" })
 
 -- nvim-tree -----------------------------------------------------------------
 require("nvim-tree").setup({
-  -- Keep netrw (:Ex, `nvim .`); nvim-tree is only opened via <leader>e.
-  disable_netrw = false,
-  hijack_netrw = false,
-  hijack_directories = { enable = false },
   view = { width = 30 },
   renderer = { group_empty = true },
   filters = { dotfiles = false },
