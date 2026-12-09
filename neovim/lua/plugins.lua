@@ -68,7 +68,11 @@ vim.api.nvim_create_autocmd("FileType", {
   end,
 })
 
--- rv (local, ~/Projects/rv): review agent changes inline -------------------
--- <leader>rr toggles review mode; see ~/Projects/rv/README.md for the keys.
-vim.opt.rtp:prepend(vim.fn.expand("~/Projects/rv/nvim"))
-require("rv").setup()
+-- rv: review agent changes inline ------------------------------------------
+-- The plugin ships inside the rv binary; `rv nvim` prints where it is.
+-- <leader>rr toggles review mode; `rv help` and the rv README list the rest.
+local rv = vim.fn.system({ "rv", "nvim" })
+if vim.v.shell_error == 0 then
+  vim.opt.rtp:prepend(vim.trim(rv))
+  require("rv").setup()
+end
