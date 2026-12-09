@@ -36,6 +36,10 @@ map("n", "<leader>fr", builtin.oldfiles, { desc = "Recent files" })
 
 -- nvim-tree -----------------------------------------------------------------
 require("nvim-tree").setup({
+  -- Keep netrw (:Ex, `nvim .`); nvim-tree is only opened via <leader>e.
+  disable_netrw = false,
+  hijack_netrw = false,
+  hijack_directories = { enable = false },
   view = { width = 30 },
   renderer = { group_empty = true },
   filters = { dotfiles = false },
@@ -61,3 +65,8 @@ vim.api.nvim_create_autocmd("FileType", {
     pcall(vim.treesitter.start, ev.buf)
   end,
 })
+
+-- rv (local, ~/Projects/rv): review agent changes inline -------------------
+-- <leader>rr toggles review mode; see ~/Projects/rv/README.md for the keys.
+vim.opt.rtp:prepend(vim.fn.expand("~/Projects/rv/nvim"))
+require("rv").setup()
