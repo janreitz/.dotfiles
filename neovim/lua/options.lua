@@ -24,4 +24,9 @@ o.clipboard = "unnamedplus"
 
 -- Mark the current quickfix entry with a background instead of recoloring its text,
 -- so syntax colors (e.g. rv's ✓ and +/- counts) stay visible on that row.
-vim.api.nvim_set_hl(0, "QuickFixLine", { link = "CursorLine", bold = true })
+-- Re-applied on ColorScheme, since loading a theme clears custom highlights.
+local function quickfix_hl()
+  vim.api.nvim_set_hl(0, "QuickFixLine", { link = "CursorLine", bold = true })
+end
+quickfix_hl()
+vim.api.nvim_create_autocmd("ColorScheme", { callback = quickfix_hl })

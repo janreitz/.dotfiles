@@ -14,7 +14,12 @@ vim.pack.add({
   "https://github.com/nvim-tree/nvim-web-devicons", -- nvim-tree icons (needs a Nerd Font in your terminal)
   "https://github.com/nvim-tree/nvim-tree.lua",
   { src = "https://github.com/nvim-treesitter/nvim-treesitter", version = "main" },
+  "https://github.com/sainnhe/sonokai", -- colorscheme; Ghostty uses its built-in "Sonokai" theme to match
 })
+
+-- colorscheme -------------------------------------------------------------
+vim.g.sonokai_better_performance = 1
+vim.cmd.colorscheme("sonokai")
 
 -- which-key ---------------------------------------------------------------
 local wk = require("which-key")

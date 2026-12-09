@@ -1,6 +1,9 @@
 # Ghostty config — https://ghostty.org/docs/config
 # Reload with Cmd+Shift+, (macOS) / Ctrl+Shift+, (Linux)
 
+# Matches the sonokai colorscheme in nvim
+theme = Sonokai
+
 # Left Option acts as Alt/Meta (e.g. Alt+q for zsh push-line).
 # Right Option still types special characters like @ { } on the German layout.
 macos-option-as-alt = left
